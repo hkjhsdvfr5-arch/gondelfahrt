@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Was kam heraus?</title>
+<style>
+:root{--bg:#1c2526;--ink:#f3f3ee;--ink2:#b7c1c0;--grid:#344143;--seil:#e76624;--vgl:#a3b0af}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+body{display:grid;grid-template-columns:minmax(260px,34%) 1fr;grid-template-rows:1fr auto;gap:0 28px;padding:26px 34px 18px;min-height:560px}
+#t{align-self:center}h2{margin:0 0 12px;font-size:28px;line-height:1.2;text-wrap:balance}p{margin:0 0 12px}.big{font-size:60px;font-weight:700;line-height:1;margin:0 0 6px}
+#g{min-width:0;min-height:0;display:flex;align-items:center}svg{width:100%;height:100%;max-height:calc(100vh - 110px)}
+svg text{fill:var(--ink);font:500 17px system-ui,sans-serif}svg .s{fill:var(--ink2);font-size:15px}svg .w{font-size:23px;font-weight:700}
+nav{grid-column:1/-1;display:flex;gap:14px;align-items:center;justify-content:center;padding-top:10px}
+button{font:inherit;font-weight:600;color:#142021;background:#7fdbea;border:0;border-radius:4px;padding:9px 20px;cursor:pointer}button:disabled{opacity:.35;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input[type=range]{width:100%;accent-color:#7fdbea;height:32px}small,details{color:var(--ink2);font-size:14px}table{border-collapse:collapse}td,th{padding:3px 12px 3px 0;text-align:left;font-variant-numeric:tabular-nums}
+.k{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px}
+@media(max-width:760px){html,body{height:auto}body{display:block;padding:18px;font-size:16px}h2{font-size:23px}.big{font-size:46px}svg{max-height:none;margin-top:10px}svg text{font-size:21px}svg .s{font-size:19px}svg .w{font-size:28px}}
+@media(prefers-reduced-motion:no-preference){.z{stroke-dasharray:1;stroke-dashoffset:1;animation:z 1.5s .2s ease-out forwards}.f{opacity:0;animation:f .5s 1.4s forwards}.d{transition:fill .5s}}
+@keyframes z{to{stroke-dashoffset:0}}@keyframes f{to{opacity:1}}
+</style></head><body>
+<section id="t" aria-live="polite"></section><div id="g"></div>
+<nav><button id="z">Zurück</button><span id="n"></span><button id="w">Weiter</button></nav>
+<script>
+const A=[188.02,30.46],B=[104.28,42.19],E=A[0]*B[1]/B[0];let i=0,tipp=null,zeit=0;
+const $=q=>document.querySelector(q),X=[190,560],Y=v=>470-v*2.05;
+const pt=(k,v,c)=>`<circle cx="${X[k]}" cy="${Y(v)}" r="7" fill="${c}" stroke="var(--bg)" stroke-width="2"/>`;
+const linie=(a,b,c,neu,x='')=>`<path class="${neu&&!x?'z':neu?'f':''}" ${x?'':'pathLength="1"'} d="M${X[0]} ${Y(a)}L${X[1]} ${Y(b)}" stroke="${c}" stroke-width="3" fill="none" stroke-linecap="round" ${x}/>`;
+const txt=(x,y,s,c='',a='start')=>`<text x="${x}" y="${y}" class="${c}" text-anchor="${a}">${s}</text>`;
+function achse(){let s='';for(const v of[0,50,100,150,200])s+=`<path d="M100 ${Y(v)}H650" stroke="var(--grid)"/>`+txt(88,Y(v)+5,v,'s','end');
+ return s+txt(100,34,'Morde pro 100\u2019000 Menschen und Jahr','s')+txt(X[0],502,'2003','','middle')+txt(X[1],502,'2008','','middle')+txt((X[0]+X[1])/2,502,'2004: Bau der Seilbahn','s','middle')}
+function linien(o){let s=achse();
+ if(o.b)s+=linie(...B,'var(--vgl)',o.b==2)+pt(0,B[0],'var(--vgl)')+txt(X[0]-14,Y(B[0])+7,'104','w','end')+`<g class="${o.b==2?'f':''}">`+pt(1,B[1],'var(--vgl)')+txt(578,Y(B[1])+(o.e?6:-1),'42','w')+txt(624,Y(B[1])+(o.e?5:-2),'ohne Seilbahn','s')+'</g>';
+ s+=linie(...A,'var(--seil)',o.a==2)+pt(0,A[0],'var(--seil)')+txt(X[0]-14,Y(A[0])+7,'188','w','end')+`<g class="${o.a==2?'f':''}">`+pt(1,A[1],'var(--seil)')+txt(578,Y(A[1])+(o.b?13:7),'30','w')+txt(624,Y(A[1])+(o.b?12:6),'mit Seilbahn','s')+'</g>';
+ if(o.t!=null)s+=linie(A[0],o.t,'#7fdbea',0,'stroke-dasharray="3 9"')+pt(1,o.t,'#7fdbea')+(o.e&&Math.abs(o.t-E)<14?'':txt(578,Y(o.t)+7,Math.round(o.t),'w')+txt(636,Y(o.t)+6,'dein Tipp','s'));
+ if(o.e)s+=`<g class="f">`+linie(A[0],E,'var(--seil)',0,'stroke-dasharray="10 8"')+`<circle cx="${X[1]}" cy="${Y(E)}" r="6" fill="var(--bg)" stroke="var(--seil)" stroke-width="3"/>`+txt(578,Y(E)+4,'76','w')+txt(624,Y(E)+3,'zu erwarten','s')+`<path d="M${X[1]} ${Y(E)+9}V${Y(A[1])-10}" stroke="var(--ink)" stroke-width="2"/></g>`;
+ return `<svg viewBox="40 10 735 505" role="img" aria-label="Mordrate 2003 und 2008">${s}</svg>`}
+function punkte(){let s='';const G=[['mit Seilbahn','var(--seil)',56,5],['ohne Seilbahn','var(--vgl)',27,5]];
+ G.forEach(([n,c,...w],k)=>{const x0=60+k*350;s+=`<circle cx="${x0}" cy="31" r="7" fill="${c}"/>`+txt(x0+15,37,'Quartiere '+n);
+ for(let j=0;j<100;j++)s+=`<circle class="d" cx="${x0+j%10*28}" cy="${78+(j/10|0)*28}" r="10.5" fill="${j<w[zeit]?c:'#344143'}"/>`;
+ s+=txt(x0-10,408,w[zeit]+' von 100','w')});return `<svg viewBox="30 10 680 420" role="img" aria-label="Anteil der Befragten, die von Bandenkämpfen berichten">${s}</svg>`}
+function studie2(){const x=v=>470+v*4.2,R=[['2006','Echte Seilbahn',-.54,.21,1],['2006','Erfundene Seilbahn',-.17,.2911712,0],['2012','Echte Seilbahn',-.68,.23,1],['2012','Erfundene Seilbahn',-.43,.2944764,0]],p=v=>100*(Math.exp(v)-1);
+ let s=`<path d="M${x(0)} 60V420" stroke="var(--ink2)" stroke-width="2"/>`+txt(x(0),46,'kein Effekt','s','middle');
+ for(const v of[-75,-50,-25,25,50])s+=`<path d="M${x(v)} 60V420" stroke="var(--grid)"/>`;for(const v of[-75,-50,-25,0,25,50])s+=txt(x(v),446,(v>0?'+':v<0?'−':'')+Math.abs(v)+' %','s','middle');
+ R.forEach(([j,n,b,se,e],k)=>{const y=112+k*74+(k>1?28:0),c=e?'var(--seil)':'var(--vgl)';if(k%2==0)s+=txt(-30,y-26,j+(k?' (mittelfristig)':' (kurzfristig)'),'s');
+ s+=txt(-30,y+6,n)+`<path d="M${x(p(b-1.96*se))} ${y}H${x(p(b+1.96*se))}" stroke="${c}" stroke-width="3" stroke-linecap="round" opacity=".75"/><circle cx="${x(p(b))}" cy="${y}" r="9" fill="${e?c:'var(--bg)'}" stroke="${c}" stroke-width="3"/>`+txt(x(p(b)),y-17,'−'+Math.abs(Math.round(p(b)))+' %','w','middle')});
+ return `<svg viewBox="-40 20 750 440" role="img" aria-label="Effekt der echten und der erfundenen Seilbahn auf die Morde">${s}</svg>`}
+const S=[
+()=>[`<h2>Mit Seilbahn: deutlich weniger Morde</h2><p class="big">−84 %</p><p>In den Seilbahnquartieren fiel die Mordrate innert fünf Jahren von 188 auf 30.</p>`,linien({a:2})],
+()=>[`<h2>Aber auch ohne Seilbahn wurde es sicherer</h2><p class="big">−60 %</p><p>In den ähnlichen Quartieren ohne Seilbahn sank die Mordrate von 104 auf 42. Ein Teil des Rückgangs wäre also wohl ohnehin gekommen.</p>`,linien({a:1,b:2})],
+()=>[(tipp??=100,'')+`<h2>Dein Tipp</h2><p>Wie hoch wäre die Mordrate in den Seilbahnquartieren 2008 gewesen, wenn es dort keine Seilbahn gegeben hätte? Verschieb den Regler.</p><input type="range" min="0" max="200" value="${tipp??100}" id="r" aria-label="Geschätzte Mordrate 2008 ohne Seilbahn"><p><small>Klick auf «Weiter» für die Auflösung.</small></p>`,linien({a:1,b:1,t:tipp})],
+()=>[`<h2>76 wären zu erwarten gewesen, es wurden 30</h2><p>76 ergibt sich, wenn die Rate auch hier um 60 Prozent gesunken wäre. Der Abstand zu 30 ist der geschätzte Effekt.</p><p class="big">−66 %</p><p>So viel tiefer lag die Mordrate, wenn man die einzelnen Quartiere direkt mit ihren Gegenstücken vergleicht.</p>`,linien({a:1,b:1,t:tipp,e:1})],
+()=>[`<h2>Auch die Menschen spürten es</h2><p>So viele von 100 Befragten berichteten von Bandenkämpfen in ihrem Quartier.</p><p><button id="j">${zeit?'Zurück zu 2003':'Zeig mir 2008'}</button></p><p class="big">${zeit?2008:2003}</p>${zeit?'<p>Am Schluss lagen beide Gruppen gleichauf. Die Seilbahnquartiere starteten aber viel höher.</p>':''}`,punkte()],
+()=>[`<h2>Zweite Studie, gleicher Befund</h2><p>Rund um die echte Seilbahn gab es 2012 etwa 49 Prozent weniger Morde als erwartet.</p><p>Bei der erfundenen Seilbahn reicht der Unsicherheitsbereich über die Null hinaus. Ein Effekt lässt sich dort also nicht nachweisen. Weil der Bereich breit ist, bleibt aber eine gewisse Unsicherheit.</p><p><small>Punkt: Schätzung. Linie: 95-Prozent-Bereich, eigene Berechnung aus den Standardfehlern. Seilbahngebiet samt direkter Nachbarschaft.</small></p>`,studie2()]];
+const Q=i<9?['Cerdá et al. (2012)','Canavire-Bacarreza et al. (2016)']:0;
+function m(){const[a,b]=S[i]();$('#t').innerHTML=a+`<p><small>Quelle: ${Q[i==5?1:0]}</small></p>`;$('#g').innerHTML=b;$('#n').textContent=`${i+1} / ${S.length}`;$('#z').disabled=!i;$('#w').disabled=i==S.length-1;
+ const r=$('#r');if(r)r.oninput=()=>{tipp=+r.value;$('#g').innerHTML=linien({a:1,b:1,t:tipp})};const j=$('#j');if(j)j.onclick=()=>{zeit=1-zeit;m();$('#j').focus()}}
+function geh(d){const n=i+d;if(n>=0&&n<S.length){i=n;m()}}
+$('#w').onclick=()=>geh(1);$('#z').onclick=()=>geh(-1);addEventListener('keydown',e=>{if(e.target.id=='r')return;if(e.key=='ArrowRight')geh(1);if(e.key=='ArrowLeft')geh(-1)});m();
+</script></body></html>
